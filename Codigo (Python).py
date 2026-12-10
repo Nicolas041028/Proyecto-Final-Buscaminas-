@@ -1,4 +1,6 @@
 import random
+import tkinter as tk
+from tkinter import messagebox
 
 Matrix_Hiden = []
 Matrix = []
@@ -84,7 +86,7 @@ if Tamaño > 0:
         fila = posM // Tamaño
         columna = posM % Tamaño
         Matrix_Hiden[fila][columna] = "○"
-    
+
     print()
     print("Matriz oculta creada con éxito.")
     print()
@@ -105,6 +107,12 @@ if Tamaño > 0:
     print()
 
     Primer_intento = True
+    botones = {}
+    root = tk.Tk()
+    root.title("Buscaminas")
+
+    tablero = tk.Frame(root)
+    tablero.pack(padx=12, pady=12)
 
     def asegurarPrimeraJugada(fila, columna):
 
@@ -121,89 +129,56 @@ if Tamaño > 0:
             nueva_fila, nueva_columna = random.choice(PosL)
 
             Matrix_Hiden[nueva_fila][nueva_columna] = "○"
-            Matrix_Hiden[fila][columna] = "■"    
+            Matrix_Hiden[fila][columna] = "■"
 
-while True:
-   
-   
-    print()
-    print("Introduce la posición de la casilla que quieres descubrir.")
-    
-    print("Recuerda que la primera posición es la fila y la segunda es la columna.")
-    
-    print("Tu posición debe estar entre 1 y", Tamaño, "en ambos casos.")
-    print()
-    posU = input("Introduce la fila y columna (ejemplo: 1 2): ").split()
-    print()
-    
-    if len(posU) != 2:
-        print("Error, debes introducir dos números separados por un espacio.")
-        
-        continue
-    
-    if not posU[0].isdigit() or not posU[1].isdigit():
-        print("Error, debes introducir números válidos.")
-        continue
-    
-    fila = int(posU[0]) - 1
-    columna = int(posU[1]) - 1
+    def contar_minas_cercanas(fila, columna):
+        total = 0
+        for f in range(max(0, fila - 1), min(Tamaño, fila + 2)):
+            for c in range(max(0, columna - 1), min(Tamaño, columna + 2)):
+                if Matrix_Hiden[f][c] == "○":
+                    total += 1
+        return total
 
-    if not (0 <= fila < Tamaño and 0 <= columna < Tamaño):
-        print("Error, las coordenadas están fuera de los límites.")
-        
-        continue
+    def descubrir(fila, columna):
+        global Primer_intento
 
-    if Matrix[fila][columna] != "#":
-        print("Error, esa casilla ya ha sido descubierta.")
-        
-        continue
+        if Matrix[fila][columna] != "#":
+            return
 
-    if Primer_intento:
-        asegurarPrimeraJugada(fila, columna)
-        Primer_intento = False
+        if Primer_intento:
+            asegurarPrimeraJugada(fila, columna)
+            Primer_intento = False
 
-    if Matrix_Hiden[fila][columna] == "○":
+        if Matrix_Hiden[fila][columna] == "○":
+            for i in range(Tamaño):
+                for j in range(Tamaño):
+                    if Matrix_Hiden[i][j] == "○":
+                        botones[(i, j)].config(text="X", bg="red")
 
-        print("¡Has perdido! Has descubierto una mina.")
+            for boton in botones.values():
+                boton.config(state="disabled")
 
-        for i in range(Tamaño):
-            for j in range(Tamaño):
-                if Matrix_Hiden[i][j] == "○":
-                    Matrix[i][j] = "○"
-
-        print()
-        print("MATRIZ OCULTA:")
-
-        for fila in Matrix_Hiden:
-            print(" ".join(f"{casilla:^3}" for casilla in fila))
-
-        print()
-        print("MATRIZ VISIBLE:")
-
-        for fila in Matrix:
-            print(" ".join(f"{casilla:^3}" for casilla in fila))
-
-        print()
-        print("Fin del juego.")
-        print()
-        break
-
-    else:
+            messagebox.showinfo("¡Has perdido!", "¡Has descubierto una mina!")
+            return
 
         Matrix[fila][columna] = "■"
+        minas_cercanas = contar_minas_cercanas(fila, columna)
+        botones[(fila, columna)].config(
+            text=str(minas_cercanas) if minas_cercanas else " ",
+            state="disabled",
+            bg="green",
+        )
 
-        print("¡Casilla libre!")
+    for fila in range(Tamaño):
+        for columna in range(Tamaño):
+            boton = tk.Button(
+                tablero,
+                text="",
+                width=3,
+                height=1,
+                command=lambda f=fila, c=columna: descubrir(f, c),
+            )
+            boton.grid(row=fila, column=columna)
+            botones[(fila, columna)] = boton
 
-        print()
-        print("MATRIZ OCULTA:")
-
-        for fila in Matrix_Hiden:
-            print(" ".join(f"{casilla:^3}" for casilla in fila))
-
-        print()
-        print("MATRIZ VISIBLE:")
-
-        for fila in Matrix:
-            print(" ".join(f"{casilla:^3}" for casilla in fila))
-
-        print()
+    root.mainloop()

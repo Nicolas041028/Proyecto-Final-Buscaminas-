@@ -1,0 +1,19 @@
+Proyecto Final: Buscaminas
+
+Integrantes:
+- [Nombre del integrante 1]
+- [Nombre del integrante 2]
+
+Descripción del proyecto
+
+El proyecto consiste en el desarrollo del clásico juego Buscaminas utilizando el lenguaje de programación Python y la biblioteca Tkinter para la creación de una interfaz gráfica interactiva. El objetivo principal del juego es descubrir todas las casillas que no contienen minas, evitando seleccionar aquellas que sí las contienen. Para ello, el jugador debe utilizar la información proporcionada por los números que aparecen en las casillas descubiertas, los cuales indican la cantidad de minas presentes en las posiciones adyacentes.
+
+El programa ofrece seis niveles de dificultad, cada uno con un tamaño de tablero y una cantidad de minas diferentes, permitiendo adaptar la experiencia de juego. Asimismo, incorpora mecanismos para garantizar que la primera jugada sea segura, generar las minas de manera aleatoria y descubrir automáticamente las casillas vacías cuando corresponde.
+
+## Funcionalidades desarrolladas
+
+Entre sus principales funcionalidades se encuentran la generación dinámica de tableros, la interacción mediante botones, el cálculo de minas cercanas y la identificación automática de las condiciones de victoria y derrota. Al finalizar cada partida, el programa informa el resultado y ofrece la posibilidad de iniciar una nueva.
+
+Adicionalmente, se implementó un sistema de registro de resultados mediante archivos de texto, que permite almacenar las victorias y derrotas obtenidas. Este sistema incluye un contador de victorias anteriores, una función recursiva para contabilizarlas y una opción para reiniciar el historial. Finalmente, el programa incorpora un menú principal que permite seleccionar la dificultad, consultar los resultados registrados y salir del juego.
+
+El desarrollo permitió aplicar conceptos fundamentales de programación, como funciones, matrices, estructuras condicionales y repetitivas, recursividad, manejo de archivos, generación de números aleatorios e implementación de interfaces gráficas.

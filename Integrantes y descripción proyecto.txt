@@ -1,8 +1,8 @@
 Proyecto Final: Buscaminas
 
 Integrantes:
-- [Nombre del integrante 1]
-- [Nombre del integrante 2]
+- Nicolás Díaz Beltrán ndiazbe@unal.edu.co
+- Daniel Francisco Jiménez Fuentes djimenezfu@unal.edu.co
 
 Descripción del proyecto
 
